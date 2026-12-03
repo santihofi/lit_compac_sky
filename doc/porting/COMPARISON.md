@@ -29,7 +29,7 @@ The gain window remains a provisional one-percent screen.
 | Fixed/trim factors 0.8 / 1.4, wide trim poly | 10/10 screened points, including those five | 2/5 corners | Wider range loses input-2 speed |
 | Fixed/trim factors 0.8 / 1.4, narrow trim poly | All tested nominal codes retain DC feasibility | 4/5 corners | SS still misses speed after sampled current calibration |
 | Smaller active input pair, narrow trim poly, trim factor 1.4 | SS codes 20/21 recover gain and shape | Both SS codes pass after recalibration | Other corners and full PVT need requalification for this geometry |
-| Smaller active input pair, narrow trim poly, trim factor 1.7 | 6/10 screened points at retained currents | Not yet tested | Four nominal corners miss shape at gain-matching codes |
+| Smaller active input pair, narrow trim poly, trim factor 1.7 | 10/10 screened points after gain/current calibration | AC comparison in progress | Qualification across the other 35 PVT points remains open |
 
 The first candidate's coverage cannot be combined with later candidates to claim 45/45.
 The newer geometries need fresh full-PVT, noise, loop, reference-driver, mismatch and extracted checks.
@@ -1298,3 +1298,13 @@ At the IHP corner matched to SKY FS at 80 C, loaded input-2 bandwidth is 494.798
 At 1.45 V it is 493.666 MHz for hot SS and 505.582 MHz for cold TT.
 The corresponding bare input-2 bandwidths at those five points are 811.384, 823.615, 853.159, 783.939 and 829.242 MHz.
 Use each point's reference when evaluating a SKY gain/current setting.
+
+### Local current calibration at trim factor 1.7
+
+All sixty cases completed and all twenty unchanged controls reproduced six DC metrics.
+At nominal FF, FS, SF and TT, ideal bias factor 0.9 recovers joint DC feasibility at codes 14, 21, 12 and 10 respectively.
+Their gain errors are -0.0337, -0.4132, -0.2730 and -0.2054 percent and their shape ratios are 1.01153, 1.00114, 1.02539 and 1.01024.
+Factor 0.95 gives additional passing settings at FF codes 13 and 14, FS codes 21 and 22, and TT code 10.
+At TT the factor-0.9 setting draws 3.258 mA, compared with the nominal IHP core's 0.718 mA.
+Combining these nine settings with the eleven from the 320-case screen at the same geometry gives 10/10 screened points with at least one DC-feasible code.
+The next comparison measures both inputs under bare and receiver loading at all twenty settings.

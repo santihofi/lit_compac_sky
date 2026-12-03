@@ -32,6 +32,7 @@ for (corner, temp, vdd, factor), group in feasible.groupby(["corner_mos", "temp"
         f"datasheets/codes/range_{corner}_{temp}C_{round(vdd*1000)}mV.yaml").read_text())["parameters"]
     params.update(gcode=sorted(map(int, group.gcode)), bias_factor=[float(factor)])
     sheet["parameters"] = params
+    sheet["tests"]["replica"]["tail_gate_v"]["max"] = float(vdd)
     name = f"{corner}_{temp}C_{round(vdd*1000)}mV_bias_{factor}".replace(".", "p") + ".yaml"
     (target / "datasheets/points" / name).write_text(header + yaml.safe_dump(sheet, sort_keys=False))
 (target / "settings.json").write_text(json.dumps({"num_cores": 4, "sim_timeout_sec": 600}) + "\n")
