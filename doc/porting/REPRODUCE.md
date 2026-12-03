@@ -315,3 +315,7 @@ The audit joins by physical MOS corner, supply and temperature against the calib
 After auditing the SKY bias study, run python scripts/prepare_input2_pair_global_ac.py.
 Select sky130A and run the SKY ngspice wrapper with chipify-cli --batch datasheets/points --cores 4 --json from verification/porting/sky_input2_pair_global_ac.
 Audit the matched DC values and four AC curves per setting with python scripts/analyze_input2_quiet_range14_ac.py --pair-global.
+
+For the switch-copy and compact-ladder experiments run scripts/prepare_input2_trim_switch_copies.py and scripts/prepare_input2_compact_ladder.py with Python, then run each project's datasheets/points batch with the SKY wrapper. Audit with python scripts/analyze_input2_trim_switch_copies.py and python scripts/analyze_input2_quiet_range14_ac.py --compact-ladder respectively.
+
+For the isolated resistor coupons, select sky130A and run `QT_QPA_PLATFORM=offscreen COUPON_DIR=/tmp/sky_input2_pcell_coupons klayout -z -nc -r scripts/probe_input2_resistor_pcells.py`. Use a dedicated coupon directory. The script reads back the generated GDS and extracts each flattened coupon with Magic.

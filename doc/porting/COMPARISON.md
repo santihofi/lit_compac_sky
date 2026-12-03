@@ -29,7 +29,7 @@ The gain window remains a provisional one-percent screen.
 | Fixed/trim factors 0.8 / 1.4, wide trim poly | 10/10 screened points, including those five | 2/5 corners | Wider range loses input-2 speed |
 | Fixed/trim factors 0.8 / 1.4, narrow trim poly | All tested nominal codes retain DC feasibility | 4/5 corners | SS still misses speed after sampled current calibration |
 | Smaller active input pair, narrow trim poly, trim factor 1.4 | SS codes 20/21 recover gain and shape | Both SS codes pass after recalibration | Other corners and full PVT need requalification for this geometry |
-| Smaller active input pair, narrow trim poly, trim factor 1.7 | 10/10 screened points after gain/current calibration | AC comparison in progress | Qualification across the other 35 PVT points remains open |
+| Smaller active input pair, narrow trim poly, trim factor 1.7 | 10/10 screened points after gain/current calibration | 1/5 nominal corners, 2/10 PVT points overall | Hot FS and SS miss input-2 bandwidth |
 
 The first candidate's coverage cannot be combined with later candidates to claim 45/45.
 The newer geometries need fresh full-PVT, noise, loop, reference-driver, mismatch and extracted checks.
@@ -1308,3 +1308,27 @@ Factor 0.95 gives additional passing settings at FF codes 13 and 14, FS codes 21
 At TT the factor-0.9 setting draws 3.258 mA, compared with the nominal IHP core's 0.718 mA.
 Combining these nine settings with the eleven from the 320-case screen at the same geometry gives 10/10 screened points with at least one DC-feasible code.
 The next comparison measures both inputs under bare and receiver loading at all twenty settings.
+
+### Bandwidth after gain and bias calibration
+
+All twenty DC-feasible settings reproduced their DC measurements and eighty transfer curves reproduced their scalar anchors.
+Nominal SF code 12 at bias 0.9 and cold TT code 3 at bias 0.85 pass gain, shape and both input bandwidths under both loads.
+At nominal FF, FS and TT the loaded input-2 comparison passes but the bare bandwidth falls short at every tested DC-feasible setting.
+Hot FS fails both input-2 comparisons at each supply, as do nominal SS and hot SS.
+At hot FS and 1.45 V, code 30 reaches 633.784 MHz bare and 442.767 MHz loaded against IHP references of 811.384 and 494.798 MHz.
+Geometry and bias coverage for the ten-point subset are in sky_input2_pair_global_ac_summary.json.
+
+Halving the active trim-switch copies keeps hot FS code 30 within gain and shape limits and raises bare/loaded bandwidth to 680.022/463.888 MHz.
+Nominal FF code 14 reaches 915.203/623.993 MHz but gain rises 6.329 percent above target.
+All three original switch controls replayed ten metrics, and all twenty-four curves reproduce their anchors.
+The next experiment reduces redundant series and parallel resistor counts in both trim halves while preserving ideal section resistance and the original switch sizes.
+
+### Extracted resistor length before macro layout
+
+The installed KLayout res_poly PCell extends its high-poly marker by 0.12 um beyond its len parameter.
+Six isolated coupons cover the 1.41 um fixed load and the 2.85 um trim unit and long dummy.
+Magic reports zero DRC errors on each coupon and extracts the marker length in all six.
+Direct rounded length requests produce modeled resistance errors of +2.4901, +3.8973 and +0.6794 percent, respectively.
+Subtracting 0.12 um from the grid-rounded target before requesting the PCell gives +0.0034, +0.1079 and -0.0181 percent.
+These are errors calculated from extracted lengths using the nominal resistance model.
+The remaining grid error belongs in the next schematic replay.

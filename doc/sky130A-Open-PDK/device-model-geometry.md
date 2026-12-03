@@ -53,3 +53,12 @@ The library's `bulk` choice controls a tie or guard ring, not an automatic isola
 
 These checks establish model coverage and generator interfaces.
 Each generated device still requires DRC, extraction and LVS before use in a verified macro.
+
+## Check the extracted length of high-poly resistors
+
+In the installed skywater130 res_poly PCell, a len request of 3.59 um on sky130_fd_pr__res_high_po_1p41 produces a 3.71 um resistor marker on 66/13.
+Magic extracts 3.71 um in the resistor subcircuit.
+For the tested 1.41 and 2.85 um families, subtract 0.12 um from the intended grid-rounded electrical length when setting len.
+For example, len 1.62 um gives an extracted length of 1.74 um on the 2.85 um family.
+Check the serialized marker and the extracted subcircuit after a PDK update.
+An isolated coupon can pass DRC at either length.

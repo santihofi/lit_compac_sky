@@ -18,12 +18,15 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--ss-bias", action="store_true")
 mode.add_argument("--pair-calibration", action="store_true")
 mode.add_argument("--pair-global", action="store_true")
+mode.add_argument("--compact-ladder", action="store_true")
 args = parser.parse_args()
-project_name = ("sky_input2_pair_global_ac" if args.pair_global else
+all_points = args.pair_global or args.compact_ladder
+project_name = ("sky_input2_compact_ladder" if args.compact_ladder else
+                "sky_input2_pair_global_ac" if args.pair_global else
                 "sky_input2_pair_calibration_ac" if args.pair_calibration else
                 "sky_input2_trim_ss_bias_ac" if args.ss_bias else "sky_input2_quiet_range14_ac")
 project = ROOT / "verification/porting" / project_name
-if args.pair_global:
+if all_points:
     baseline = pd.concat([pd.read_csv(evidence / f"sky_input2_pair_{name}.csv")
                           for name in ["global_codes", "bias"]], ignore_index=True)
     baseline = baseline.drop_duplicates(["corner_mos", "temp", "vdd", "bias_factor", "gcode"])
@@ -31,12 +34,12 @@ else:
     baseline = pd.read_csv(evidence / ("sky_input2_pair_calibration.csv" if args.pair_calibration else
                                      "sky_trim_ss_bias.csv" if args.ss_bias else "sky_quiet_range14.csv"))
 nominal = baseline[baseline.dc_screen_pass]
-if not args.pair_global:
+if not all_points:
     nominal = nominal[(nominal.temp == 27) & (nominal.vdd == 1.5)]
 setting = ["corner_mos", "temp", "vdd", "gcode", "bias_factor"]
 expected = set(map(tuple, nominal[setting].to_numpy()))
 frames, audits, waves = [], {}, {}
-folder = "points" if args.pair_global else "nominal"
+folder = "points" if all_points else "nominal"
 for sheet in sorted((project / "datasheets" / folder).glob("*.yaml")):
     out = project / "out" / sheet.stem
     audits[sheet.name] = audit(sheet, out, False)
@@ -56,7 +59,7 @@ for sheet in sorted((project / "datasheets" / folder).glob("*.yaml")):
         for key in params:
             value = prior.iloc[0][key]
             assert row[key] == value, (sheet, key)
-        for metric in ["k100", "k10", "compr", "idd", "tail_gate_v", "tail_ratio"]:
+        for metric in ([] if args.compact_ladder else ["k100", "k10", "compr", "idd", "tail_gate_v", "tail_ratio"]):
             assert np.isclose(row[metric], prior.iloc[0][metric], rtol=1e-5, atol=1e-12), (sheet, metric)
         for tb, prefix in [("ac", ""), ("fanout", "loaded_")]:
             wave = pd.read_csv(directory / f"run_{row.run_id}__{tb}.csv")
@@ -67,7 +70,7 @@ for sheet in sorted((project / "datasheets" / folder).glob("*.yaml")):
     frames.append(data)
 data = pd.concat(frames, ignore_index=True)
 assert len(data) == len(expected) and set(map(tuple, data[setting].to_numpy())) == expected
-if args.pair_global:
+if all_points:
     references = pd.read_csv(evidence / "input2_ihp_screen_reference.csv")
     join = ["corner_mos", "temp", "vdd"]
     assert len(references) == 10
@@ -97,13 +100,13 @@ if args.ss_bias:
 coverage = [{"corner_mos": corner,
              "feasible_codes": sorted(set(map(int, group.loc[group.joint_dc_bare_loaded_bw_screen, "gcode"]))),
              "feasible_settings": group.loc[group.joint_dc_bare_loaded_bw_screen,
-                 (["temp", "vdd", "gcode", "bias_factor"] if args.pair_global else ["gcode", "bias_factor"])].to_dict("records")}
+                 (["temp", "vdd", "gcode", "bias_factor"] if all_points else ["gcode", "bias_factor"])].to_dict("records")}
             for corner, group in data.groupby("corner_mos")]
 summary = {"audits": audits, "coverage": coverage, "anchored_curves": 4 * len(data),
-           "dc_replay": "pass", "gain_tolerance_percent": 1, "gain_tolerance_status": "provisional",
-           "full_spec_coverage": "unverified", "scope": ("ten PVT screen points" if args.pair_global else "SS at 27 C and 1.5 V" if args.ss_bias or args.pair_calibration else "five nominal MOS corners") +
+           "dc_replay": "changed resistor topology, DC remeasured" if args.compact_ladder else "pass", "gain_tolerance_percent": 1, "gain_tolerance_status": "provisional",
+           "full_spec_coverage": "unverified", "scope": ("ten PVT screen points" if all_points else "SS at 27 C and 1.5 V" if args.ss_bias or args.pair_calibration else "five nominal MOS corners") +
                     ", identical receiver input 1 with 25 fF wire"}
-if args.pair_global:
+if all_points:
     point_results = []
     for key, group in data.groupby(["corner_mos", "temp", "vdd"]):
         passing = group[group.joint_dc_bare_loaded_bw_screen]
@@ -112,7 +115,8 @@ if args.pair_global:
                                   passing_settings=passing[["gcode", "bias_factor"]].to_dict("records")))
     summary["coverage"] = point_results
     summary["joint_points"] = sum(bool(x["passing_settings"]) for x in point_results)
-stem = evidence / ("sky_input2_pair_global_ac" if args.pair_global else
+stem = evidence / ("sky_input2_compact_ladder" if args.compact_ladder else
+                   "sky_input2_pair_global_ac" if args.pair_global else
                    "sky_input2_pair_calibration_ac" if args.pair_calibration else
                    "sky_trim_ss_bias_ac" if args.ss_bias else "sky_quiet_range14_ac")
 data.to_csv(stem.with_suffix(".csv"), index=False)
