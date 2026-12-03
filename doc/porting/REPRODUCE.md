@@ -306,3 +306,12 @@ Audit the 320-case batch with python scripts/analyze_input2_pair_global_codes.py
 Run python scripts/prepare_input2_pair_bias.py for the four uncovered nominal points.
 From verification/porting/sky_input2_pair_bias run the wrapper with chipify-cli --batch datasheets/bias --cores 4 --json.
 Audit with python scripts/analyze_input2_pair_global_codes.py --bias.
+
+Run python scripts/prepare_input2_ihp_screen_reference.py to generate the ten receiver-loaded IHP cases.
+Source the IHP project's .designinit in the simulation shell and run chipify-cli --batch datasheets/points --cores 2 --json from verification/porting/ihp_input2_screen_reference.
+Audit both transfer curves and the nominal replays with python scripts/analyze_input2_ihp_screen_reference.py.
+The audit joins by physical MOS corner, supply and temperature against the calibrated bare IHP results.
+
+After auditing the SKY bias study, run python scripts/prepare_input2_pair_global_ac.py.
+Select sky130A and run the SKY ngspice wrapper with chipify-cli --batch datasheets/points --cores 4 --json from verification/porting/sky_input2_pair_global_ac.
+Audit the matched DC values and four AC curves per setting with python scripts/analyze_input2_quiet_range14_ac.py --pair-global.

@@ -17,16 +17,27 @@ parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--ss-bias", action="store_true")
 mode.add_argument("--pair-calibration", action="store_true")
+mode.add_argument("--pair-global", action="store_true")
 args = parser.parse_args()
-project_name = ("sky_input2_pair_calibration_ac" if args.pair_calibration else
+project_name = ("sky_input2_pair_global_ac" if args.pair_global else
+                "sky_input2_pair_calibration_ac" if args.pair_calibration else
                 "sky_input2_trim_ss_bias_ac" if args.ss_bias else "sky_input2_quiet_range14_ac")
 project = ROOT / "verification/porting" / project_name
-baseline = pd.read_csv(evidence / ("sky_input2_pair_calibration.csv" if args.pair_calibration else
-                                 "sky_trim_ss_bias.csv" if args.ss_bias else "sky_quiet_range14.csv"))
-nominal = baseline[(baseline.temp == 27) & (baseline.vdd == 1.5) & baseline.dc_screen_pass]
-expected = set(map(tuple, nominal[["corner_mos", "gcode", "bias_factor"]].to_numpy()))
+if args.pair_global:
+    baseline = pd.concat([pd.read_csv(evidence / f"sky_input2_pair_{name}.csv")
+                          for name in ["global_codes", "bias"]], ignore_index=True)
+    baseline = baseline.drop_duplicates(["corner_mos", "temp", "vdd", "bias_factor", "gcode"])
+else:
+    baseline = pd.read_csv(evidence / ("sky_input2_pair_calibration.csv" if args.pair_calibration else
+                                     "sky_trim_ss_bias.csv" if args.ss_bias else "sky_quiet_range14.csv"))
+nominal = baseline[baseline.dc_screen_pass]
+if not args.pair_global:
+    nominal = nominal[(nominal.temp == 27) & (nominal.vdd == 1.5)]
+setting = ["corner_mos", "temp", "vdd", "gcode", "bias_factor"]
+expected = set(map(tuple, nominal[setting].to_numpy()))
 frames, audits, waves = [], {}, {}
-for sheet in sorted((project / "datasheets/nominal").glob("*.yaml")):
+folder = "points" if args.pair_global else "nominal"
+for sheet in sorted((project / "datasheets" / folder).glob("*.yaml")):
     out = project / "out" / sheet.stem
     audits[sheet.name] = audit(sheet, out, False)
     data = pd.read_csv(out / "simulation_results.csv", dtype={"run_id": str})
@@ -39,7 +50,7 @@ for sheet in sorted((project / "datasheets/nominal").glob("*.yaml")):
     if not directory.is_absolute():
         directory = out / directory
     for _, row in data.iterrows():
-        prior = nominal[(nominal.corner_mos == row.corner_mos) & (nominal.gcode == row.gcode) & (nominal.bias_factor == row.bias_factor)]
+        prior = nominal[nominal[setting].eq(row[setting]).all(axis=1)]
         assert len(prior) == 1
         params = yaml.safe_load(sheet.read_text())["parameters"]
         for key in params:
@@ -55,12 +66,18 @@ for sheet in sorted((project / "datasheets/nominal").glob("*.yaml")):
             waves["columns"] = wave.columns.to_numpy(dtype=str)
     frames.append(data)
 data = pd.concat(frames, ignore_index=True)
-assert len(data) == len(expected) and set(map(tuple, data[["corner_mos", "gcode", "bias_factor"]].to_numpy())) == expected
-references = pd.read_csv(evidence / "input2_quiet_corners_matched.csv")
-columns = ["corner_mos", "matched_corner"] + [c for c in references if c.startswith("ihp_")]
-references = references[columns]
-assert len(references) == 5 and references.corner_mos.nunique() == 5
-data = data.merge(references, on="corner_mos", validate="many_to_one").copy()
+assert len(data) == len(expected) and set(map(tuple, data[setting].to_numpy())) == expected
+if args.pair_global:
+    references = pd.read_csv(evidence / "input2_ihp_screen_reference.csv")
+    join = ["corner_mos", "temp", "vdd"]
+    assert len(references) == 10
+else:
+    references = pd.read_csv(evidence / "input2_quiet_corners_matched.csv")
+    join = ["corner_mos"]
+    assert len(references) == 5
+columns = join + ["matched_corner"] + [c for c in references if c.startswith("ihp_")]
+data = data.merge(references[columns], on=join, how="left", validate="many_to_one").copy()
+assert data.matched_corner.notna().all()
 data["gain_error_percent"] = 100 * (data.k100.abs() / 10 - 1)
 data["joint_dc_bare_loaded_bw_screen"] = (
     data.gain_error_percent.abs().le(1) & data.compr.between(.96758, 1.03242) &
@@ -80,17 +97,27 @@ if args.ss_bias:
 coverage = [{"corner_mos": corner,
              "feasible_codes": sorted(set(map(int, group.loc[group.joint_dc_bare_loaded_bw_screen, "gcode"]))),
              "feasible_settings": group.loc[group.joint_dc_bare_loaded_bw_screen,
-                 ["gcode", "bias_factor"]].to_dict("records")}
+                 (["temp", "vdd", "gcode", "bias_factor"] if args.pair_global else ["gcode", "bias_factor"])].to_dict("records")}
             for corner, group in data.groupby("corner_mos")]
 summary = {"audits": audits, "coverage": coverage, "anchored_curves": 4 * len(data),
            "dc_replay": "pass", "gain_tolerance_percent": 1, "gain_tolerance_status": "provisional",
-           "full_spec_coverage": "unverified", "scope": ("SS at 27 C and 1.5 V" if args.ss_bias or args.pair_calibration else "five nominal MOS corners") +
+           "full_spec_coverage": "unverified", "scope": ("ten PVT screen points" if args.pair_global else "SS at 27 C and 1.5 V" if args.ss_bias or args.pair_calibration else "five nominal MOS corners") +
                     ", identical receiver input 1 with 25 fF wire"}
-stem = evidence / ("sky_input2_pair_calibration_ac" if args.pair_calibration else
+if args.pair_global:
+    point_results = []
+    for key, group in data.groupby(["corner_mos", "temp", "vdd"]):
+        passing = group[group.joint_dc_bare_loaded_bw_screen]
+        point_results.append(dict(corner_mos=key[0], temp=int(key[1]), vdd=float(key[2]),
+                                  tested_settings=len(group),
+                                  passing_settings=passing[["gcode", "bias_factor"]].to_dict("records")))
+    summary["coverage"] = point_results
+    summary["joint_points"] = sum(bool(x["passing_settings"]) for x in point_results)
+stem = evidence / ("sky_input2_pair_global_ac" if args.pair_global else
+                   "sky_input2_pair_calibration_ac" if args.pair_calibration else
                    "sky_trim_ss_bias_ac" if args.ss_bias else "sky_quiet_range14_ac")
 data.to_csv(stem.with_suffix(".csv"), index=False)
 stem.with_name(stem.name + "_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 np.savez_compressed(stem.with_name(stem.name + "_waveforms.npz"), **waves)
 print(data[["corner_mos", "gcode", "bias_factor", "bw_in2_mhz", "loaded_bw_in2_mhz",
             "bare_bw2_ratio_ihp", "loaded_bw2_ratio_ihp", "joint_dc_bare_loaded_bw_screen"]].to_string(index=False))
-print(json.dumps(coverage, indent=2))
+print(json.dumps(summary["coverage"], indent=2))

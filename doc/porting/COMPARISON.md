@@ -1290,3 +1290,11 @@ Endpoint bracketing therefore does not imply a joint passing code.
 A sixty-case local current study tests five nearby codes at factors 0.9, 0.95 and 1, with twenty factor-one replay controls.
 It keeps the global geometry unchanged and does not exhaust current values or model a physical bias DAC.
 Evidence: doc/porting/evidence/sky_input2_pair_global_codes_summary.json.
+
+The receiver-loaded IHP reference now covers the same ten PVT points with the calibrated per-MOS codes, typical passives and supply-tracking trim drive.
+Five nominal controls reproduce both input gains and bandwidths.
+Twenty captured curves reproduce the scalar gains and bandwidths.
+At the IHP corner matched to SKY FS at 80 C, loaded input-2 bandwidth is 494.798, 501.654 and 518.647 MHz at 1.45, 1.5 and 1.65 V.
+At 1.45 V it is 493.666 MHz for hot SS and 505.582 MHz for cold TT.
+The corresponding bare input-2 bandwidths at those five points are 811.384, 823.615, 853.159, 783.939 and 829.242 MHz.
+Use each point's reference when evaluating a SKY gain/current setting.
