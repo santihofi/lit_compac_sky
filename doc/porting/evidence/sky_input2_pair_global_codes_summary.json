@@ -1,0 +1,300 @@
+{
+  "audits": {
+    "range_ff_27C_1500mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "fail",
+      "failed_limits": [
+        "Case 000013: compr=1.03322 above 1.03242",
+        "Case 000014: compr=1.03533 above 1.03242",
+        "Case 000015: compr=1.03742 above 1.03242",
+        "Case 000016: compr=1.03989 above 1.03242",
+        "Case 000017: compr=1.04193 above 1.03242",
+        "Case 000018: compr=1.04393 above 1.03242",
+        "Case 000019: compr=1.04592 above 1.03242",
+        "Case 000020: compr=1.04789 above 1.03242",
+        "Case 000021: compr=1.04983 above 1.03242",
+        "Case 000022: compr=1.05174 above 1.03242",
+        "Case 000023: compr=1.05363 above 1.03242",
+        "Case 000024: compr=1.05557 above 1.03242",
+        "Case 000025: compr=1.05741 above 1.03242",
+        "Case 000026: compr=1.05924 above 1.03242",
+        "Case 000027: compr=1.06105 above 1.03242",
+        "Case 000028: compr=1.06284 above 1.03242",
+        "Case 000029: compr=1.06461 above 1.03242",
+        "Case 000030: compr=1.06636 above 1.03242",
+        "Case 000031: compr=1.06808 above 1.03242"
+      ]
+    },
+    "range_fs_27C_1500mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "fail",
+      "failed_limits": [
+        "Case 000022: compr=1.03252 above 1.03242",
+        "Case 000023: compr=1.03337 above 1.03242",
+        "Case 000024: compr=1.03433 above 1.03242",
+        "Case 000025: compr=1.03517 above 1.03242",
+        "Case 000026: compr=1.03601 above 1.03242",
+        "Case 000027: compr=1.03684 above 1.03242",
+        "Case 000028: compr=1.03768 above 1.03242",
+        "Case 000029: compr=1.0385 above 1.03242",
+        "Case 000030: compr=1.03932 above 1.03242",
+        "Case 000031: compr=1.04013 above 1.03242"
+      ]
+    },
+    "range_fs_80C_1450mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "range_fs_80C_1500mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "range_fs_80C_1650mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "range_sf_27C_1500mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "fail",
+      "failed_limits": [
+        "Case 000003: compr=1.03295 above 1.03242",
+        "Case 000004: compr=1.03515 above 1.03242",
+        "Case 000005: compr=1.03733 above 1.03242",
+        "Case 000006: compr=1.03947 above 1.03242",
+        "Case 000007: compr=1.04159 above 1.03242",
+        "Case 000008: compr=1.04373 above 1.03242",
+        "Case 000009: compr=1.04579 above 1.03242",
+        "Case 000010: compr=1.04782 above 1.03242",
+        "Case 000011: compr=1.04982 above 1.03242",
+        "Case 000012: compr=1.05181 above 1.03242",
+        "Case 000013: compr=1.05377 above 1.03242",
+        "Case 000014: compr=1.0557 above 1.03242",
+        "Case 000015: compr=1.0576 above 1.03242",
+        "Case 000016: compr=1.0598 above 1.03242",
+        "Case 000017: compr=1.06166 above 1.03242",
+        "Case 000018: compr=1.06349 above 1.03242",
+        "Case 000019: compr=1.06529 above 1.03242",
+        "Case 000020: compr=1.06709 above 1.03242",
+        "Case 000021: compr=1.06886 above 1.03242",
+        "Case 000022: compr=1.07061 above 1.03242",
+        "Case 000023: compr=1.07233 above 1.03242",
+        "Case 000024: compr=1.07411 above 1.03242",
+        "Case 000025: compr=1.0758 above 1.03242",
+        "Case 000026: compr=1.07746 above 1.03242",
+        "Case 000027: compr=1.07911 above 1.03242",
+        "Case 000028: compr=1.08076 above 1.03242",
+        "Case 000029: compr=1.08237 above 1.03242",
+        "Case 000030: compr=1.08396 above 1.03242",
+        "Case 000031: compr=1.08554 above 1.03242"
+      ]
+    },
+    "range_ss_27C_1500mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "range_ss_80C_1450mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "range_tt_0C_1450mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "range_tt_27C_1500mV.yaml": {
+      "cases": 32,
+      "scalar_values": 672,
+      "waveform_files": 0,
+      "status": "valid",
+      "specification_status": "fail",
+      "failed_limits": [
+        "Case 000009: compr=1.03286 above 1.03242",
+        "Case 000010: compr=1.03428 above 1.03242",
+        "Case 000011: compr=1.03568 above 1.03242",
+        "Case 000012: compr=1.0371 above 1.03242",
+        "Case 000013: compr=1.03847 above 1.03242",
+        "Case 000014: compr=1.03982 above 1.03242",
+        "Case 000015: compr=1.04117 above 1.03242",
+        "Case 000016: compr=1.04345 above 1.03242",
+        "Case 000017: compr=1.04477 above 1.03242",
+        "Case 000018: compr=1.04607 above 1.03242",
+        "Case 000019: compr=1.04736 above 1.03242",
+        "Case 000020: compr=1.04867 above 1.03242",
+        "Case 000021: compr=1.04994 above 1.03242",
+        "Case 000022: compr=1.05119 above 1.03242",
+        "Case 000023: compr=1.05244 above 1.03242",
+        "Case 000024: compr=1.05381 above 1.03242",
+        "Case 000025: compr=1.05503 above 1.03242",
+        "Case 000026: compr=1.05624 above 1.03242",
+        "Case 000027: compr=1.05744 above 1.03242",
+        "Case 000028: compr=1.05865 above 1.03242",
+        "Case 000029: compr=1.05983 above 1.03242",
+        "Case 000030: compr=1.06099 above 1.03242",
+        "Case 000031: compr=1.06215 above 1.03242"
+      ]
+    }
+  },
+  "coverage": [
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 1.0,
+      "dc_feasible_codes": [],
+      "gain_feasible_codes": [
+        13
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 1.0,
+      "dc_feasible_codes": [],
+      "gain_feasible_codes": [
+        22
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "dc_feasible_codes": [
+        30,
+        31
+      ],
+      "gain_feasible_codes": [
+        30,
+        31
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "dc_feasible_codes": [
+        29,
+        30
+      ],
+      "gain_feasible_codes": [
+        29,
+        30
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "dc_feasible_codes": [
+        28,
+        29
+      ],
+      "gain_feasible_codes": [
+        28,
+        29
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 1.0,
+      "dc_feasible_codes": [],
+      "gain_feasible_codes": [
+        11
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "dc_feasible_codes": [
+        12,
+        13
+      ],
+      "gain_feasible_codes": [
+        12,
+        13
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "dc_feasible_codes": [
+        23,
+        24
+      ],
+      "gain_feasible_codes": [
+        23,
+        24
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.85,
+      "dc_feasible_codes": [
+        3
+      ],
+      "gain_feasible_codes": [
+        3
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 1.0,
+      "dc_feasible_codes": [],
+      "gain_feasible_codes": [
+        10
+      ]
+    }
+  ],
+  "control_replay": "pass",
+  "unchanged_controls": 20,
+  "covered_points": 6,
+  "gain_tolerance_percent": 1,
+  "gain_tolerance_status": "provisional",
+  "full_spec_coverage": "unverified",
+  "scope": "ten operating points, one global geometry, joint gain/shape/rail screen only"
+}

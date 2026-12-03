@@ -17,7 +17,7 @@ The drawn replica view is electrically equivalent to its characterized source at
 Full-port equivalence and physical signoff remain open.
 Candidate-specific results must stay separate. The latest status is summarized first, with earlier measurements retained below to explain the sizing decisions.
 
-## Current status, 2026-11-13
+## Current status, 2026-12-03
 
 No SKY130 replacement has full-spec PVT or physical signoff.
 The current experiments use six parallel copies and an ideal common-mode-biased replica.
@@ -28,7 +28,8 @@ The gain window remains a provisional one-percent screen.
 | Original fixed/trim factors 1 / 1, wide trim poly | 40/45 points after gain/current calibration | 5/5 corners at the selected nominal settings | Five PVT points remain unresolved |
 | Fixed/trim factors 0.8 / 1.4, wide trim poly | 10/10 screened points, including those five | 2/5 corners | Wider range loses input-2 speed |
 | Fixed/trim factors 0.8 / 1.4, narrow trim poly | All tested nominal codes retain DC feasibility | 4/5 corners | SS still misses speed after sampled current calibration |
-| Smaller active input pair, narrow trim poly | SS codes 20/21 recover gain and shape | Both SS codes pass after recalibration | Other corners and full PVT need requalification for this geometry |
+| Smaller active input pair, narrow trim poly, trim factor 1.4 | SS codes 20/21 recover gain and shape | Both SS codes pass after recalibration | Other corners and full PVT need requalification for this geometry |
+| Smaller active input pair, narrow trim poly, trim factor 1.7 | 6/10 screened points at retained currents | Not yet tested | Four nominal corners miss shape at gain-matching codes |
 
 The first candidate's coverage cannot be combined with later candidates to claim 45/45.
 The newer geometries need fresh full-PVT, noise, loop, reference-driver, mismatch and extracted checks.
@@ -1262,3 +1263,30 @@ Factor 1.7 brackets the target everywhere, with hot FS 1.45 V endpoints 6.11959 
 Select factor 1.7 for the next 320-case all-code DC screen, retaining fixed-load factor 0.8, active-pair scale 2/3 and the same operating-point bias factors globally.
 This is an experimental selection from endpoint evidence, not joint specification coverage or an accepted schematic.
 Evidence: doc/porting/evidence/sky_input2_pair_trim_range_summary.json.
+
+### Smaller-pair trim-factor-1.7 code qualification
+
+The 320-case batch completed on 2026-11-13 and was audited on 2026-12-03.
+All cases are valid, all parameter tuples are present and twenty endpoint controls reproduce six preceding DC metrics.
+Six of ten points have a code meeting the provisional gain, shape and tail-gate rail screens at the same setting.
+
+| MOS | Temperature C | Supply V | Bias factor | Joint DC codes |
+|---|---:|---:|---:|---|
+| FF | 27 | 1.5 | 1 | None |
+| FS | 27 | 1.5 | 1 | None |
+| FS | 80 | 1.45 | 0.9 | 30, 31 |
+| FS | 80 | 1.5 | 0.9 | 29, 30 |
+| FS | 80 | 1.65 | 0.9 | 28, 29 |
+| SF | 27 | 1.5 | 1 | None |
+| SS | 27 | 1.5 | 0.9 | 12, 13 |
+| SS | 80 | 1.45 | 0.9 | 23, 24 |
+| TT | 0 | 1.45 | 0.85 | 3 |
+| TT | 27 | 1.5 | 1 | None |
+
+The gain-matching codes at nominal FF, FS, SF and TT have shape ratios 1.03322, 1.03252, 1.04982 and 1.03428, respectively.
+All exceed the retained upper shape limit 1.03242.
+The small FS excess is still a failure, and the threshold is not relaxed.
+Endpoint bracketing therefore does not imply a joint passing code.
+A sixty-case local current study tests five nearby codes at factors 0.9, 0.95 and 1, with twenty factor-one replay controls.
+It keeps the global geometry unchanged and does not exhaust current values or model a physical bias DAC.
+Evidence: doc/porting/evidence/sky_input2_pair_global_codes_summary.json.

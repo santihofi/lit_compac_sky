@@ -301,3 +301,8 @@ Endpoint coverage is not a calibrated gain/shape or bandwidth verdict.
 Run python scripts/prepare_input2_pair_global_codes.py --trim-factor 1.7 after the trim-range audit.
 The generator requires target brackets at all ten points and successful replay controls.
 From verification/porting/sky_input2_pair_global_codes run the wrapper with chipify-cli --batch datasheets/codes --cores 4 --json.
+
+Audit the 320-case batch with python scripts/analyze_input2_pair_global_codes.py.
+Run python scripts/prepare_input2_pair_bias.py for the four uncovered nominal points.
+From verification/porting/sky_input2_pair_bias run the wrapper with chipify-cli --batch datasheets/bias --cores 4 --json.
+Audit with python scripts/analyze_input2_pair_global_codes.py --bias.
