@@ -82,3 +82,10 @@ In a measured update from an older installation, removing its CLI executable lef
 The completed datasheets survived, but the active datasheet required recovery.
 After an environment change, check the installed path and source-file hashes and replay an unchanged control before combining new measurements with earlier results.
 The released 0.2.3 installation reproduced ten analog scalar values and two independently anchored AC curves in that control.
+
+## Capture a derived vector from repeated DC sweeps
+
+Chipify 0.2.3 selects dc1 when exporting dc_signals from ngspice.
+A bench that computes gain on dc9 can finish the simulations and still report CAPTURE_ERROR because the named gain vector is missing on dc1.
+When the nine sweeps have identical axes, use setplot dc1 before computing the output vectors and qualify references to the other plots explicitly.
+Check the exported axis, row count and at least one independently simulated scalar at a known code.

@@ -1,0 +1,25 @@
+{
+  "expected_points": 1,
+  "cases": 32,
+  "matched_op_controls": 1,
+  "maximum_relative_error_vs_op": {
+    "k100": 1.810630100296251e-07,
+    "k10": 4.4927266396044274e-07,
+    "compr": 2.570389117328986e-06,
+    "tail_gate_v": 2.0951863315410435e-06,
+    "idd": 2.853005226510774e-07
+  },
+  "coverage": [
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        14
+      ]
+    }
+  ],
+  "points_with_dc_code": 1,
+  "scope": "provisional DC gain, shape and rail window at ideal current factor 0.9"
+}
