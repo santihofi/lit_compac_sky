@@ -46,6 +46,10 @@ At raw hot FS, 1.45 V and code 30, input-2 bandwidth reaches 786.250 MHz bare an
 With three switch groups at the same setting, SKY reaches 860.002 and 537.151 MHz and passes the input-1 and DC screens as well.
 Nominal FF code 14 then overshoots gain by 6.33 percent, so the switch change requires fresh calibration.
 For this three-group geometry, a 416-code search across 13 bias/PVT configurations finds DC codes at nine of ten distinct PVT points. Cold TT at 1.45 V and bias factor 0.85 already gives K100 of -11.025 at code zero.
+A separate cold TT sweep tests codes 0, 1 and 2 at six bias factors from 0.55 to 1.05. None of the 18 settings passes both gain and shape.
+At factor 0.55, code zero gives K100 of -9.959 and a shape ratio of 0.8972. At 0.75 the shape ratio reaches 0.9703 but K100 is -10.844.
+The matched receiver-loaded IHP reference now covers all 45 PVT points, with 90 audited curves and all ten existing references reproduced.
+IHP input-2 bandwidth spans 783.939 to 911.809 MHz bare and 493.666 to 549.654 MHz loaded. The highest bare bandwidth is cold FF at 1.65 V, while the highest loaded bandwidth is cold IHP FS at 1.65 V (raw SKY SF).
 The resistor rewrite preserves ideal branch resistance. Current density, mismatch and extracted capacitance still require measurement.
 
 ## Earlier two-copy transistor-replica checkpoint

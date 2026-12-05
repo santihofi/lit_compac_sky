@@ -4,7 +4,7 @@ All commands run inside iic-osic-tools.
 The container mounts this repository at /foss/designs/lit_compac_sky and the IHP reference at /foss/designs/lit_compac.
 The frozen electrical reference is 3764a02 and the measured tool image reports 2026.10.
 The system architecture was updated to reference 93ff956 on 2026-11-02, with the three measured core schematic blobs unchanged.
-Chipify is the local master revision 1960c81, version 0.2.3.
+The December 5 runs use Chipify 0.2.3 at revision e318888. Earlier runs used revision 1960c81.
 It predates strict verdict exit codes and resume support.
 
 These are exploratory source decks and datasheets.
@@ -339,3 +339,12 @@ python scripts/check_input2_compact_trim_replay.py
 
 The three-group matched AC and cold TT decks are generated with `scripts/prepare_input2_compact_sw3_ac.py` and `scripts/prepare_input2_cold_bias.py`.
 Run Chipify from each generated project directory using the wrapper, with `--batch datasheets/points` for the AC project or `-c cold.yaml` for the cold bias project.
+
+To reproduce the full receiver-loaded IHP references, select the IHP PDK for both project generation and simulation.
+
+~~~sh
+source /foss/designs/lit_compac/.designinit
+python scripts/prepare_input2_ihp_screen_reference.py --full
+(cd verification/porting/ihp_input2_pvt_reference && chipify-cli --batch datasheets/points --cores 6 --json)
+python scripts/analyze_input2_ihp_screen_reference.py --full
+~~~
