@@ -19,14 +19,19 @@ mode.add_argument("--ss-bias", action="store_true")
 mode.add_argument("--pair-calibration", action="store_true")
 mode.add_argument("--pair-global", action="store_true")
 mode.add_argument("--compact-ladder", action="store_true")
+mode.add_argument("--switch-copies", type=int, choices=[3, 4])
 args = parser.parse_args()
-all_points = args.pair_global or args.compact_ladder
-project_name = ("sky_input2_compact_ladder" if args.compact_ladder else
+all_points = args.pair_global or args.compact_ladder or bool(args.switch_copies)
+project_name = (f"sky_input2_compact_sw{args.switch_copies}_ac" if args.switch_copies else
+                "sky_input2_compact_ladder" if args.compact_ladder else
                 "sky_input2_pair_global_ac" if args.pair_global else
                 "sky_input2_pair_calibration_ac" if args.pair_calibration else
                 "sky_input2_trim_ss_bias_ac" if args.ss_bias else "sky_input2_quiet_range14_ac")
 project = ROOT / "verification/porting" / project_name
-if all_points:
+if args.switch_copies:
+    vector_name = f"sky_input2_compact_codes_sw{args.switch_copies}"
+    baseline = pd.read_csv(evidence / f"sky_compact_codes_sw{args.switch_copies}.csv")
+elif all_points:
     baseline = pd.concat([pd.read_csv(evidence / f"sky_input2_pair_{name}.csv")
                           for name in ["global_codes", "bias"]], ignore_index=True)
     baseline = baseline.drop_duplicates(["corner_mos", "temp", "vdd", "bias_factor", "gcode"])
@@ -44,7 +49,12 @@ for sheet in sorted((project / "datasheets" / folder).glob("*.yaml")):
     out = project / "out" / sheet.stem
     audits[sheet.name] = audit(sheet, out, False)
     data = pd.read_csv(out / "simulation_results.csv", dtype={"run_id": str})
-    for key, allowed in yaml.safe_load(sheet.read_text())["parameters"].items():
+    params = yaml.safe_load(sheet.read_text())["parameters"]
+    if args.switch_copies:
+        vector_sheet = project.parent / vector_name / "datasheets/pvt" / sheet.name
+        vector_params = yaml.safe_load(vector_sheet.read_text())["parameters"]
+        assert {**vector_params, "gcode": params["gcode"]} == params, sheet
+    for key, allowed in params.items():
         if allowed == "range(1)":
             allowed = [0]
         assert isinstance(allowed, list) and set(data[key]) == set(allowed), (sheet, key)
@@ -55,12 +65,14 @@ for sheet in sorted((project / "datasheets" / folder).glob("*.yaml")):
     for _, row in data.iterrows():
         prior = nominal[nominal[setting].eq(row[setting]).all(axis=1)]
         assert len(prior) == 1
-        params = yaml.safe_load(sheet.read_text())["parameters"]
-        for key in params:
+        for key in (params.keys() & set(prior.columns) if args.switch_copies else params):
             value = prior.iloc[0][key]
             assert row[key] == value, (sheet, key)
-        for metric in ([] if args.compact_ladder else ["k100", "k10", "compr", "idd", "tail_gate_v", "tail_ratio"]):
-            assert np.isclose(row[metric], prior.iloc[0][metric], rtol=1e-5, atol=1e-12), (sheet, metric)
+        metrics = ["k100", "k10", "compr", "idd", "tail_gate_v"]
+        if not args.switch_copies:
+            metrics.append("tail_ratio")
+        for metric in ([] if args.compact_ladder else metrics):
+            assert np.isclose(row[metric], prior.iloc[0][metric], rtol=.001 if args.switch_copies else 1e-5, atol=1e-12), (sheet, metric)
         for tb, prefix in [("ac", ""), ("fanout", "loaded_")]:
             wave = pd.read_csv(directory / f"run_{row.run_id}__{tb}.csv")
             for n in [1, 2]:
@@ -83,7 +95,7 @@ data = data.merge(references[columns], on=join, how="left", validate="many_to_on
 assert data.matched_corner.notna().all()
 data["gain_error_percent"] = 100 * (data.k100.abs() / 10 - 1)
 data["joint_dc_bare_loaded_bw_screen"] = (
-    data.gain_error_percent.abs().le(1) & data.compr.between(.96758, 1.03242) &
+    data.k100.between(-10.1, -9.9) & data.compr.between(.96758, 1.03242) &
     data.tail_gate_v.between(0, data.vdd))
 for n in [1, 2]:
     data[f"bare_bw{n}_ratio_ihp"] = data[f"bw_in{n}_mhz"] / data[f"ihp_bw_in{n}_mhz_bare"]
@@ -113,9 +125,16 @@ if all_points:
         point_results.append(dict(corner_mos=key[0], temp=int(key[1]), vdd=float(key[2]),
                                   tested_settings=len(group),
                                   passing_settings=passing[["gcode", "bias_factor"]].to_dict("records")))
+    if args.switch_copies:
+        measured = set(map(tuple, data[join].to_numpy()))
+        for corner, temp, vdd in references[join].itertuples(index=False, name=None):
+            if (corner, temp, vdd) not in measured:
+                point_results.append(dict(corner_mos=corner, temp=temp, vdd=vdd, tested_settings=0,
+                                          passing_settings=[], reason="no DC code at sampled bias"))
     summary["coverage"] = point_results
     summary["joint_points"] = sum(bool(x["passing_settings"]) for x in point_results)
-stem = evidence / ("sky_input2_compact_ladder" if args.compact_ladder else
+stem = evidence / (project_name if args.switch_copies else
+                   "sky_input2_compact_ladder" if args.compact_ladder else
                    "sky_input2_pair_global_ac" if args.pair_global else
                    "sky_input2_pair_calibration_ac" if args.pair_calibration else
                    "sky_trim_ss_bias_ac" if args.ss_bias else "sky_quiet_range14_ac")

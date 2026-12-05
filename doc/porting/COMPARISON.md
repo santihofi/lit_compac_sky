@@ -1348,3 +1348,12 @@ Direct rounded length requests produce modeled resistance errors of +2.4901, +3.
 Subtracting 0.12 um from the grid-rounded target before requesting the PCell gives +0.0034, +0.1079 and -0.0181 percent.
 These are errors calculated from extracted lengths using the nominal resistance model.
 The remaining grid error belongs in the next schematic replay.
+
+## Cold TT gain floor and fixed load resistance
+
+The three-group compact bank uses a fixed/trim resistance scale of 0.80/1.70.
+At cold TT, 1.45 V and bias factor 0.85, code zero gives K100 of -11.025.
+Changing those resistance scales to 0.72/1.82 gives -10.902, and 0.66/1.90 gives -10.785.
+All three code-zero points pass shape. The measured gain reduction is insufficient for the provisional -10.1 to -9.9 window.
+At hot FS, 1.45 V and bias factor 0.90, both modified banks meet DC gain and shape at code 28.
+These are twelve scalar cases, including four controls replayed against the batched vector sweep. Bandwidth was not measured for the modified resistance splits.
