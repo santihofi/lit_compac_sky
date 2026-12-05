@@ -1,0 +1,232 @@
+{
+  "audits": {
+    "ff_27C_1500mV_bias_0p9.yaml": {
+      "cases": 1,
+      "scalar_values": 37,
+      "waveform_files": 2,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "ff_27C_1500mV_bias_0p95.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "fs_27C_1500mV_bias_0p9.yaml": {
+      "cases": 1,
+      "scalar_values": 37,
+      "waveform_files": 2,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "fs_27C_1500mV_bias_0p95.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "fs_80C_1450mV_bias_0p9.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "fs_80C_1500mV_bias_0p9.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "fs_80C_1650mV_bias_0p9.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "sf_27C_1500mV_bias_0p9.yaml": {
+      "cases": 1,
+      "scalar_values": 37,
+      "waveform_files": 2,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "ss_27C_1500mV_bias_0p9.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "ss_80C_1450mV_bias_0p9.yaml": {
+      "cases": 2,
+      "scalar_values": 74,
+      "waveform_files": 4,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "tt_0C_1450mV_bias_0p85.yaml": {
+      "cases": 1,
+      "scalar_values": 37,
+      "waveform_files": 2,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "tt_27C_1500mV_bias_0p9.yaml": {
+      "cases": 1,
+      "scalar_values": 37,
+      "waveform_files": 2,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    },
+    "tt_27C_1500mV_bias_0p95.yaml": {
+      "cases": 1,
+      "scalar_values": 37,
+      "waveform_files": 2,
+      "status": "valid",
+      "specification_status": "pass",
+      "failed_limits": []
+    }
+  },
+  "coverage": [
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.5,
+      "tested_settings": 3,
+      "passing_settings": [
+        {
+          "gcode": 14,
+          "bias_factor": 0.9
+        },
+        {
+          "gcode": 13,
+          "bias_factor": 0.95
+        },
+        {
+          "gcode": 14,
+          "bias_factor": 0.95
+        }
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.5,
+      "tested_settings": 3,
+      "passing_settings": [
+        {
+          "gcode": 21,
+          "bias_factor": 0.9
+        },
+        {
+          "gcode": 21,
+          "bias_factor": 0.95
+        },
+        {
+          "gcode": 22,
+          "bias_factor": 0.95
+        }
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.45,
+      "tested_settings": 2,
+      "passing_settings": []
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.5,
+      "tested_settings": 2,
+      "passing_settings": []
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.65,
+      "tested_settings": 2,
+      "passing_settings": []
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 27,
+      "vdd": 1.5,
+      "tested_settings": 1,
+      "passing_settings": [
+        {
+          "gcode": 12,
+          "bias_factor": 0.9
+        }
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 27,
+      "vdd": 1.5,
+      "tested_settings": 2,
+      "passing_settings": []
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 80,
+      "vdd": 1.45,
+      "tested_settings": 2,
+      "passing_settings": []
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 0,
+      "vdd": 1.45,
+      "tested_settings": 1,
+      "passing_settings": [
+        {
+          "gcode": 3,
+          "bias_factor": 0.85
+        }
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.5,
+      "tested_settings": 2,
+      "passing_settings": [
+        {
+          "gcode": 10,
+          "bias_factor": 0.9
+        },
+        {
+          "gcode": 10,
+          "bias_factor": 0.95
+        }
+      ]
+    }
+  ],
+  "anchored_curves": 80,
+  "dc_replay": "changed resistor topology, DC remeasured",
+  "gain_tolerance_percent": 1,
+  "gain_tolerance_status": "provisional",
+  "full_spec_coverage": "unverified",
+  "scope": "ten PVT screen points, identical receiver input 1 with 25 fF wire",
+  "joint_points": 5
+}

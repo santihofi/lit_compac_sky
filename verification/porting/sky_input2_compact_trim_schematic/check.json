@@ -1,0 +1,10 @@
+{
+  "status": "equivalent",
+  "cells": {
+    "compact_gain_trim": {
+      "devices": 37,
+      "nets": 25,
+      "ports": 15
+    }
+  }
+}

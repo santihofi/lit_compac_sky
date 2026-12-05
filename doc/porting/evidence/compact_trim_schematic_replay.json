@@ -1,0 +1,155 @@
+{
+  "scope": "FF 27 C 1.5 V code 14 ideal bias factor 0.9",
+  "scalar_replays": 37,
+  "matched_transfer_curves": 4,
+  "measurements": {
+    "acgain_in1": {
+      "reference": 1.03616,
+      "drawn": 1.03616
+    },
+    "acgain_in2": {
+      "reference": 0.969297,
+      "drawn": 0.969297
+    },
+    "axis1": {
+      "reference": 0.981734,
+      "drawn": 0.981734
+    },
+    "axis2": {
+      "reference": 1.04804,
+      "drawn": 1.04804
+    },
+    "bw_in1_mhz": {
+      "reference": 597.999,
+      "drawn": 597.999
+    },
+    "bw_in2_mhz": {
+      "reference": 982.203,
+      "drawn": 982.203
+    },
+    "cin1_100mhz_ff": {
+      "reference": 335.625,
+      "drawn": 335.625
+    },
+    "cin1_per_pin_ff": {
+      "reference": 335.697,
+      "drawn": 335.697
+    },
+    "cin2_100mhz_ff": {
+      "reference": 233.054,
+      "drawn": 233.054
+    },
+    "cin2_per_pin_ff": {
+      "reference": 233.057,
+      "drawn": 233.057
+    },
+    "compr": {
+      "reference": 1.01152,
+      "drawn": 1.01152
+    },
+    "idd": {
+      "reference": 0.00276901,
+      "drawn": 0.00276901
+    },
+    "k10": {
+      "reference": -9.88264,
+      "drawn": -9.88264
+    },
+    "k100": {
+      "reference": -9.99652,
+      "drawn": -9.99652
+    },
+    "kaxis1": {
+      "reference": -9.70213,
+      "drawn": -9.70213
+    },
+    "kaxis2": {
+      "reference": -10.3574,
+      "drawn": -10.3574
+    },
+    "loaded_acgain_in1": {
+      "reference": 1.03616,
+      "drawn": 1.03616
+    },
+    "loaded_acgain_in2": {
+      "reference": 0.969297,
+      "drawn": 0.969297
+    },
+    "loaded_bw_in1_mhz": {
+      "reference": 471.7,
+      "drawn": 471.7
+    },
+    "loaded_bw_in2_mhz": {
+      "reference": 665.23,
+      "drawn": 665.23
+    },
+    "loaded_cin1_100mhz_ff": {
+      "reference": 335.625,
+      "drawn": 335.625
+    },
+    "loaded_cin1_per_pin_ff": {
+      "reference": 335.697,
+      "drawn": 335.697
+    },
+    "loaded_cin2_100mhz_ff": {
+      "reference": 233.052,
+      "drawn": 233.052
+    },
+    "loaded_cin2_per_pin_ff": {
+      "reference": 233.057,
+      "drawn": 233.057
+    },
+    "mirror_margin": {
+      "reference": 0.12191,
+      "drawn": 0.12191
+    },
+    "pair_margin": {
+      "reference": 0.488703,
+      "drawn": 0.488703
+    },
+    "qs": {
+      "reference": 0.184763,
+      "drawn": 0.184763
+    },
+    "quad_margin": {
+      "reference": 0.500406,
+      "drawn": 0.500406
+    },
+    "replica_error_v": {
+      "reference": 0.0810081,
+      "drawn": 0.0810081
+    },
+    "sp": {
+      "reference": 1.17264,
+      "drawn": 1.17264
+    },
+    "tail_current": {
+      "reference": 0.00126511,
+      "drawn": 0.00126511
+    },
+    "tail_drop_v": {
+      "reference": 0.327358,
+      "drawn": 0.327358
+    },
+    "tail_gate_v": {
+      "reference": 1.14071,
+      "drawn": 1.14071
+    },
+    "tail_margin": {
+      "reference": 0.247865,
+      "drawn": 0.247865
+    },
+    "tail_ratio": {
+      "reference": 1.06491,
+      "drawn": 1.06491
+    },
+    "vocm": {
+      "reference": 0.753738,
+      "drawn": 0.753738
+    },
+    "vos": {
+      "reference": 8.53656e-11,
+      "drawn": 8.53656e-11
+    }
+  }
+}

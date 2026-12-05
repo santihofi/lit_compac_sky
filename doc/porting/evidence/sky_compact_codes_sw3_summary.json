@@ -1,0 +1,144 @@
+{
+  "expected_points": 13,
+  "cases": 416,
+  "matched_op_controls": 7,
+  "maximum_relative_error_vs_op": {
+    "k100": 4.569050998437518e-06,
+    "k10": 4.804486802179042e-06,
+    "compr": 4.1647750824713725e-06,
+    "tail_gate_v": 3.264621597054429e-06,
+    "idd": 1.6001518344799237e-06
+  },
+  "coverage": [
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        9
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.95,
+      "feasible_codes": [
+        8,
+        9
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        17,
+        18
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.95,
+      "feasible_codes": [
+        18,
+        19
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        30,
+        31
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        29,
+        30
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        27,
+        28
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        4,
+        5
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        3,
+        4
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.85,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        2,
+        3
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.95,
+      "feasible_codes": [
+        2
+      ]
+    }
+  ],
+  "points_with_dc_code": 12,
+  "distinct_pvt_points": 10,
+  "distinct_pvt_with_dc_code": 9,
+  "scope": "provisional DC gain, shape and rail window, ideal bias at the indicated factor"
+}

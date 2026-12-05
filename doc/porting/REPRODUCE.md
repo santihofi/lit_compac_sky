@@ -323,3 +323,19 @@ For the isolated resistor coupons, select sky130A and run `QT_QPA_PLATFORM=offsc
 For the compact ladder code sweep, run python scripts/prepare_input2_compact_code_vectors.py. In verification/porting/sky_input2_compact_code_vectors run the SKY wrapper with chipify-cli -c pilot.yaml and audit with python scripts/analyze_input2_compact_code_vectors.py --pilot from the repository root. Then run the same wrapper with chipify-cli --batch datasheets/pvt --cores 4 --json and audit with python scripts/analyze_input2_compact_code_vectors.py after the compact ladder AC comparison. Each case produces 32 code rows, including zero-input supply current and tail-gate voltage. Each of the 45 points uses ideal current factor 0.9.
 
 For the compact ladder switch-count control use python scripts/prepare_input2_trim_switch_copies.py --compact-ladder, run the SKY wrapper on datasheets/points in verification/porting/sky_input2_compact_switches and audit with python scripts/analyze_input2_trim_switch_copies.py --compact-ladder.
+
+## Compact resistor and switch experiments
+
+Use the SKY130 environment and the same ngspice wrapper as above.
+The following commands audit the completed compact-ladder experiments from the design root.
+
+~~~sh
+python scripts/analyze_input2_quiet_range14_ac.py --compact-ladder
+python scripts/analyze_input2_compact_code_vectors.py
+python scripts/analyze_input2_trim_switch_copies.py --compact-ladder
+python scripts/analyze_input2_compact_code_vectors.py --switch-copies 3
+python scripts/check_input2_compact_trim_replay.py
+~~~
+
+The three-group matched AC and cold TT decks are generated with `scripts/prepare_input2_compact_sw3_ac.py` and `scripts/prepare_input2_cold_bias.py`.
+Run Chipify from each generated project directory using the wrapper, with `--batch datasheets/points` for the AC project or `-c cold.yaml` for the cold bias project.

@@ -1,0 +1,426 @@
+{
+  "expected_points": 45,
+  "cases": 1440,
+  "matched_op_controls": 14,
+  "maximum_relative_error_vs_op": {
+    "k100": 4.4996275143649456e-06,
+    "k10": 3.4032221150059883e-06,
+    "compr": 4.099438153160051e-06,
+    "tail_gate_v": 3.264621597054429e-06,
+    "idd": 1.5052553042904648e-06
+  },
+  "coverage": [
+    {
+      "corner_mos": "ff",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        8,
+        9
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 0,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        9
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 0,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        11
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        14
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        14
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 27,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        14
+      ]
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "ff",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        17,
+        18
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 0,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        17,
+        18
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 0,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        18
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        21,
+        22
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        21
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 27,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        21
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        30,
+        31
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        29,
+        30
+      ]
+    },
+    {
+      "corner_mos": "fs",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        28,
+        29
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        1
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 0,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        5,
+        6
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 0,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        11
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 27,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        12
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 27,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        15
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        24
+      ]
+    },
+    {
+      "corner_mos": "sf",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        24
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        2,
+        3
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 0,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        6
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 0,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        12
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 27,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        11,
+        12
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        12,
+        13
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 27,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        15
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        23,
+        24
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        23
+      ]
+    },
+    {
+      "corner_mos": "ss",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        22,
+        23
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 0,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        2,
+        3
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 0,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        5
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 0,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": []
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        9
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        10
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 27,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        12
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 80,
+      "vdd": 1.45,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        20
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 80,
+      "vdd": 1.5,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        20
+      ]
+    },
+    {
+      "corner_mos": "tt",
+      "temp": 80,
+      "vdd": 1.65,
+      "bias_factor": 0.9,
+      "feasible_codes": [
+        19,
+        20
+      ]
+    }
+  ],
+  "points_with_dc_code": 39,
+  "distinct_pvt_points": 45,
+  "distinct_pvt_with_dc_code": 39,
+  "scope": "provisional DC gain, shape and rail window, ideal bias at the indicated factor"
+}

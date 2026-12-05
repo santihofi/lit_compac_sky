@@ -17,7 +17,7 @@ The drawn replica view is electrically equivalent to its characterized source at
 Full-port equivalence and physical signoff remain open.
 Candidate-specific results must stay separate. The latest status is summarized first, with earlier measurements retained below to explain the sizing decisions.
 
-## Current status, 2026-12-03
+## Current status, 2026-12-05
 
 No SKY130 replacement has full-spec PVT or physical signoff.
 The current experiments use six parallel copies and an ideal common-mode-biased replica.
@@ -34,7 +34,19 @@ The gain window remains a provisional one-percent screen.
 The first candidate's coverage cannot be combined with later candidates to claim 45/45.
 The newer geometries need fresh full-PVT, noise, loop, reference-driver, mismatch and extracted checks.
 Power is also a cost: the six-copy experiments use roughly 3 mA rather than the IHP nominal core's roughly 0.72 mA.
-Only the earlier two-copy experimental replica has a drawn schematic replay, and none of these newer candidates has accepted multiplier layout.
+The six-group compact trim bank now has a drawn Xschem replay at nominal FF, code 14 and bias factor 0.9.
+The replay matches 37 scalar results and four transfer curves. Full multiplier layout remains open.
+
+### Compact trim ladder and switch sizing
+
+The fixed-resistance rewrite reduces the active unit resistor count from 204 to 51 per half by reducing series length and parallel multiplicity together.
+At six switch groups, 39 of 45 PVT points have a DC code at bias factor 0.9 (1,440 code measurements).
+Across the ten matched IHP screen points, 20 calibrated settings yielded five jointly passing points, nominal FF, FS, SF, TT and cold TT.
+At raw hot FS, 1.45 V and code 30, input-2 bandwidth reaches 786.250 MHz bare and 509.204 MHz loaded. IHP gives 811.384 and 494.798 MHz respectively.
+With three switch groups at the same setting, SKY reaches 860.002 and 537.151 MHz and passes the input-1 and DC screens as well.
+Nominal FF code 14 then overshoots gain by 6.33 percent, so the switch change requires fresh calibration.
+For this three-group geometry, a 416-code search across 13 bias/PVT configurations finds DC codes at nine of ten distinct PVT points. Cold TT at 1.45 V and bias factor 0.85 already gives K100 of -11.025 at code zero.
+The resistor rewrite preserves ideal branch resistance. Current density, mismatch and extracted capacitance still require measurement.
 
 ## Earlier two-copy transistor-replica checkpoint
 
